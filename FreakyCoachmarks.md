@@ -52,7 +52,7 @@ A static utility class providing attached properties to configure coach marks on
 - **Description:** A custom view to render as the coach mark’s tooltip or overlay content.
 - **Default:** `null`
 
-#### DisplayOrder ('int')
+#### DisplayOrder (`int`)
 - **Description:** The display order for the coachmarks
 - **Default:** `int.MaxValue`
 
