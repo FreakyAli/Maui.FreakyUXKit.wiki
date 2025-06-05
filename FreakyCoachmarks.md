@@ -59,6 +59,7 @@ A static utility class providing attached properties to configure coach marks on
 ```
 <ContentPage
     xmlns:freaky="clr-namespace:Maui.FreakyUXKit;assembly=Maui.FreakyUXKit"
+    x:Name="page"
     freaky:FreakyCoachmark.AreCoachmarksEnabled="True">
 
     <Button
@@ -67,6 +68,7 @@ A static utility class providing attached properties to configure coach marks on
         freaky:FreakyCoachmark.CoachmarkAnimation="Pulse"
         freaky:FreakyCoachmark.PreferredPosition="Top"
         freaky:FreakyCoachmark.HighlightPadding="8"
+        freaky:FreakyCoachmark.OwningPage="{x:Reference page}"
         freaky:FreakyCoachmark.HighlightShapeCornerRadius="4" />
 
 </ContentPage>
