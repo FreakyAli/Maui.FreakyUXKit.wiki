@@ -1,83 +1,83 @@
 ## FreakyCoachmark Class
 
-A static utility class providing attached properties to configure coach marks on any view in .NET MAUI. Coach marks visually guide users through key UI elements.
+A static utility class providing attached properties to manage and customise coachmarks on views in .NET MAUI applications.
+
+NOTE: Certain properties will only work when not associated with the right CoachmarkAnimationStyle
 
 ### Attached Properties
 
-#### AreCoachmarksEnabled (bool)
-- **Description:** Enables or disables coach marks globally on a given `Page`.
-- **Default:** `false`
-
 #### ArrowStrokeWidth (float)
-- **Description:** Width of the stroke used to draw the coach mark arrow.
-- **Default:** `2.0f`
+- **Description:** Defines the stroke width of the arrow pointing at the highlighted view.
+- **Default:** 2.0
 
-#### ArrowStyle (`ArrowStyle`)
-- **Description:** The style used to draw the coach mark arrow (e.g., `Default`, `Curved`).
-- **Default:** `ArrowStyle.Default`
+#### ArrowStyle (ArrowStyle)
+- **Description:** Specifies the style of the arrow (e.g., Default, Curved).
+- **Default:** ArrowStyle.Default
 
-#### ArrowColor (`Color`)
-- **Description:** Color of the arrow pointing toward the target view.
-- **Default:** `Colors.Red`
+#### ArrowColor (Color)
+- **Description:** Defines the color of the arrow drawn in the coachmark.
+- **Default:** Colors.Red
 
-#### FocusAnimationColor (`Color`)
-- **Description:** Color used for the focus animation around the highlighted area.
-- **Default:** `Constants.focusAnimationColor`
+#### FocusAnimationColor (Color)
+- **Description:** Sets the color of the pulsing animation around the highlighted area.
+- **Default:** Constants.focusAnimationColor
 
 #### HighlightPadding (float)
-- **Description:** Padding between the highlighted view and the visual highlight shape.
-- **Default:** `0.0f`
+- **Description:** Additional space around the highlighted view.
+- **Default:** 0.0
 
-#### PreferredPosition (`CoachmarkPosition`)
-- **Description:** Preferred position of the tooltip/overlay relative to the highlight view.
-- **Default:** `CoachmarkPosition.Auto`
+#### PreferredPosition (CoachmarkPosition)
+- **Description:** Determines the preferred position of the coachmark tooltip relative to the view (e.g., Top, Bottom).
+- **Default:** CoachmarkPosition.Auto
 
 #### OverlayMargin (float)
-- **Description:** Margin applied between the overlay and highlight view.
-- **Default:** `10.0f`
+- **Description:** Sets the margin around the overlay.
+- **Default:** 10.0
 
 #### HighlightShapeCornerRadius (float)
-- **Description:** Corner radius for the highlight shape when using a rounded rectangle.
-- **Default:** `10.0f`
+- **Description:** Corner radius when using a rounded rectangle highlight shape.
+- **Default:** 10.0
 
-#### CoachmarkAnimation (`CoachmarkAnimationStyle`)
-- **Description:** The animation style that is applied to the coach mark.
-- **Default:** `CoachmarkAnimationStyle.None`
+#### CoachmarkAnimation (CoachmarkAnimationStyle)
+- **Description:** Type of animation applied to the coachmark (e.g., Spotlight, Pulse).
+- **Default:** CoachmarkAnimationStyle.Spotlight
 
-#### HighlightShape (`HighlightShape`)
-- **Description:** The shape of the highlight area.
-- **Default:** `HighlightShape.RoundRectangle`
+#### HighlightShape (HighlightShape)
+- **Description:** Defines the shape of the highlight (Circle, Rectangle, RoundRectangle).
+- **Default:** HighlightShape.RoundRectangle
 
-#### OverlayView (`IView`)
-- **Description:** A custom view to render as the coach mark’s tooltip or overlay content.
-- **Default:** `null`
+#### OverlayView (IView)
+- **Description:** Custom view rendered as an overlay within the coachmark.
+- **Default:** null
 
-#### DisplayOrder (`int`)
-- **Description:** The display order for the coachmarks
-- **Default:** `int.MaxValue`
+#### AreCoachmarksEnabled (bool)
+- **Description:** Enables or disables coachmarks on a page.
+- **Default:** false
 
-#### OwningPage (`Page`)
-- **Description:** The page where all the current coachmarks will be mapped to, THIS IS MANDATORY!
-- **Default:** `null`
+#### DisplayOrder (int)
+- **Description:** Determines the display order of multiple coachmarks on the same page.
+- **Default:** int.MaxValue
+
+#### OwningPage (Page)
+- **Description:** The page associated with the view, helping the system track coachmark ownership.
+- **Default:** null
 
 ---
 
-### Usage Example
 
-```
-<ContentPage
-    xmlns:freaky="clr-namespace:Maui.FreakyUXKit;assembly=Maui.FreakyUXKit"
-    x:Name="page"
-    freaky:FreakyCoachmark.AreCoachmarksEnabled="True">
+### Remarks
 
-    <Button
-        Text="Tap Me"
-        freaky:FreakyCoachmark.HighlightShape="Circle"
-        freaky:FreakyCoachmark.CoachmarkAnimation="Pulse"
-        freaky:FreakyCoachmark.PreferredPosition="Top"
-        freaky:FreakyCoachmark.HighlightPadding="8"
-        freaky:FreakyCoachmark.OwningPage="{x:Reference page}"
-        freaky:FreakyCoachmark.HighlightShapeCornerRadius="4" />
+- All properties are attached properties and can be used directly in XAML.
+- The coachmarks are displayed automatically when the page is loaded if `AreCoachmarksEnabled` is set to true.
+- Use `DisplayOrder` to control sequencing when multiple coachmarks are displayed on a page.
 
-</ContentPage>
-```
+---
+
+### Example Usage (XAML)
+
+```xml
+<Button
+    Text="Next"
+    freaky:FreakyCoachmark.HighlightShape="Circle"
+    freaky:FreakyCoachmark.CoachmarkAnimation="Pulse"
+    freaky:FreakyCoachmark.DisplayOrder="1"/>
